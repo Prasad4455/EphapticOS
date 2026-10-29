@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WF-EPM Executive Activity Report — Wells Fargo Employee Productivity Monitor</title>
+  <style>
+    :root {
+      --wf-red: #D71E28;
+      --wf-red-dark: #A6141D;
+      --wf-gold: #FFCD41;
+      --wf-gold-dark: #D99B00;
+      --wf-charcoal: #141414;
+      --wf-text: #2C2A29;
+      --wf-muted: #66615E;
+      --wf-canvas: #F7F6F4;
+      --wf-surface: #FFFFFF;
+      --wf-border: #E2DFDA;
+      --wf-table-stripe: #FAF9F7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--wf-canvas);
+      color: var(--wf-text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wf-header {
+      background-color: var(--wf-red);
+      color: #FFFFFF;
+      border-bottom: 5px solid var(--wf-gold);
+      padding: 22px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(20, 20, 20, 0.12);
+    }
+    .wf-brand { display: flex; align-items: center; gap: 18px; }
+    .wf-emblem {
+      width: 48px; height: 48px;
+      background-color: var(--wf-red-dark);
+      border: 2px solid var(--wf-gold);
+      border-radius: 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: Georgia, "Times New Roman", Clarendon, serif;
+      font-weight: 700; color: #FFFFFF; letter-spacing: 0.5px; line-height: 1;
+    }
+    .wf-emblem .wf-letters { font-size: 17px; color: #FFFFFF; }
+    .wf-emblem .wf-bar { width: 32px; height: 2px; background-color: var(--wf-gold); margin: 3px 0; }
+    .wf-emblem .wf-sub { font-size: 9px; color: var(--wf-gold); letter-spacing: 1px; }
+    .wf-brand-text h1 {
+      font-family: Georgia, "Times New Roman", Clarendon, serif;
+      font-size: 24px; font-weight: 700; letter-spacing: 0.4px; color: #FFFFFF; margin-bottom: 2px;
+    }
+    .wf-brand-text p {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--wf-gold); font-weight: 600;
+    }
+    .wf-header-actions { display: flex; align-items: center; gap: 14px; }
+    .wf-btn-print {
+      background-color: var(--wf-gold); color: var(--wf-charcoal);
+      border: none; padding: 9px 18px; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .wf-container { max-width: 1180px; margin: 32px auto; padding: 0 24px 48px; }
+    .wf-report-banner {
+      background-color: var(--wf-surface);
+      border: 1px solid var(--wf-border);
+      border-top: 4px solid var(--wf-red);
+      border-radius: 6px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+    }
+    .wf-report-banner h2 {
+      font-family: Georgia, "Times New Roman", Clarendon, serif;
+      font-size: 22px; color: var(--wf-charcoal); margin-bottom: 4px;
+    }
+    .wf-report-banner .subtitle { color: var(--wf-muted); font-size: 14px; }
+    .wf-meta-grid { display: flex; flex-wrap: wrap; gap: 18px 28px; font-size: 13px; }
+    .wf-meta-item .label {
+      display: block; text-transform: uppercase; font-size: 11px; letter-spacing: 0.6px;
+      color: var(--wf-muted); font-weight: 600;
+    }
+    .wf-meta-item .value { font-weight: 700; color: var(--wf-charcoal); }
+    .wf-kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin-bottom: 28px;
+    }
+    .wf-kpi-card {
+      background-color: var(--wf-surface);
+      border: 1px solid var(--wf-border);
+      border-left: 4px solid var(--wf-red);
+      border-radius: 6px; padding: 18px 20px;
+    }
+    .wf-kpi-card.accent-gold { border-left-color: var(--wf-gold-dark); }
+    .wf-kpi-card .kpi-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px;
+      color: var(--wf-muted); font-weight: 700; margin-bottom: 6px;
+    }
+    .wf-kpi-card .kpi-value {
+      font-family: Georgia, "Times New Roman", Clarendon, serif;
+      font-size: 26px; font-weight: 700; color: var(--wf-charcoal); line-height: 1.15;
+    }
+    .wf-kpi-card .kpi-subtext { font-size: 12px; color: var(--wf-muted); margin-top: 4px; }
+    .wf-section {
+      background-color: var(--wf-surface);
+      border: 1px solid var(--wf-border);
+      border-radius: 6px; margin-bottom: 24px; overflow: hidden;
+    }
+    .wf-section-header {
+      background-color: #FAF8F5; border-bottom: 2px solid var(--wf-gold); padding: 14px 24px;
+    }
+    .wf-section-header h3 {
+      font-family: Georgia, "Times New Roman", Clarendon, serif;
+      font-size: 17px; color: var(--wf-charcoal); font-weight: 700;
+    }
+    .wf-section-body { padding: 20px 24px; overflow-x: auto; }
+    table.wf-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    table.wf-table thead th {
+      background-color: var(--wf-charcoal); color: #FFFFFF; font-weight: 600;
+      text-align: left; padding: 11px 14px; font-size: 12px; text-transform: uppercase;
+      letter-spacing: 0.5px; border-bottom: 3px solid var(--wf-gold);
+    }
+    table.wf-table tbody td {
+      padding: 11px 14px; border-bottom: 1px solid var(--wf-border); color: var(--wf-text);
+    }
+    table.wf-table tbody tr:nth-child(even) { background-color: var(--wf-table-stripe); }
+    .wf-progress-wrap { display: flex; align-items: center; gap: 10px; }
+    .wf-progress-bar {
+      flex: 1; height: 8px; background-color: #ECE9E2; border-radius: 4px; overflow: hidden; min-width: 80px;
+    }
+    .wf-progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--wf-red) 0%, var(--wf-gold-dark) 100%);
+    }
+    .wf-footer {
+      margin-top: 36px; padding-top: 18px; border-top: 2px solid var(--wf-border);
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--wf-muted);
+    }
+    @media print { .wf-btn-print { display: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="wf-header">
+    <div class="wf-brand">
+      <div class="wf-emblem">
+        <span class="wf-letters">WF</span>
+        <span class="wf-bar"></span>
+        <span class="wf-sub">EPM</span>
+      </div>
+      <div class="wf-brand-text">
+        <h1>WF-EPM</h1>
+        <p>Wells Fargo Employee Productivity Monitor</p>
+      </div>
+    </div>
+    <div class="wf-header-actions">
+      <button class="wf-btn-print" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </header>
+  <main class="wf-container">
+    <section class="wf-report-banner">
+      <div>
+        <h2>Executive Activity &amp; Productivity Report</h2>
+        <p class="subtitle">Wells Fargo Enterprise Telemetry &amp; Category Utilization Summary</p>
+      </div>
+      <div class="wf-meta-grid">
+        <div class="wf-meta-item">
+          <span class="label">Application</span>
+          <span class="value">WF-EPM Enterprise</span>
+        </div>
+        <div class="wf-meta-item">
+          <span class="label">Brand Standard</span>
+          <span class="value">Wells Fargo Red (#D71E28) &amp; Gold (#FFCD41)</span>
+        </div>
+      </div>
+    </section>
+    <section class="wf-kpi-grid">
+      <div class="wf-kpi-card">
+        <div class="kpi-label">Total Active Time</div>
+        <div class="kpi-value">38h 45m</div>
+        <div class="kpi-subtext">Filtered non-AFK workstation telemetry</div>
+      </div>
+      <div class="wf-kpi-card accent-gold">
+        <div class="kpi-label">Top Category</div>
+        <div class="kpi-value">Work &gt; Programming</div>
+        <div class="kpi-subtext">68.4% of active time</div>
+      </div>
+      <div class="wf-kpi-card">
+        <div class="kpi-label">Tracked Sessions</div>
+        <div class="kpi-value">42</div>
+        <div class="kpi-subtext">Across 5 business days</div>
+      </div>
+    </section>
+    <section class="wf-section">
+      <div class="wf-section-header">
+        <h3>Category Breakdown</h3>
+      </div>
+      <div class="wf-section-body">
+        <table class="wf-table">
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th style="text-align:right">Duration</th>
+              <th>Share of Active Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Work &gt; Programming &gt; WF-EPM</strong></td>
+              <td style="text-align:right">26h 30m 00s</td>
+              <td>
+                <div class="wf-progress-wrap">
+                  <div class="wf-progress-bar"><div class="wf-progress-fill" style="width:68.4%"></div></div>
+                  <span>68.4%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Comms &gt; Email &amp; IM</strong></td>
+              <td style="text-align:right">7h 45m 00s</td>
+              <td>
+                <div class="wf-progress-wrap">
+                  <div class="wf-progress-bar"><div class="wf-progress-fill" style="width:20.0%"></div></div>
+                  <span>20.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Work &gt; Documentation</strong></td>
+              <td style="text-align:right">4h 30m 00s</td>
+              <td>
+                <div class="wf-progress-wrap">
+                  <div class="wf-progress-bar"><div class="wf-progress-fill" style="width:11.6%"></div></div>
+                  <span>11.6%</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <footer class="wf-footer">
+      <div><strong>WF-EPM</strong> • Wells Fargo Employee Productivity Monitor</div>
+      <div>Internal Enterprise Productivity Report</div>
+    </footer>
+  </main>
+</body>
+</html>
